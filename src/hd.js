@@ -1,0 +1,43 @@
+import * as T from 'three';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {surfaces} from './art.js';
+import sky from '../assets/kloppenheim_03_puresky.hdr';
+import asphalt from '../assets/clean_asphalt.jpg';
+import grass from '../assets/leafy_grass.jpg';
+import tile from '../assets/pavement_02.jpg';
+import brick from '../assets/brick_wall_02.jpg';
+import plaster from '../assets/plastered_wall_05.jpg';
+import bark from '../assets/bark_willow.jpg';
+import barkN from '../assets/bark_willow_normal.jpg';
+import plasterN from '../assets/plastered_wall_05_normal.jpg';
+import asphaltN from '../assets/clean_asphalt_normal.jpg';
+import grassN from '../assets/leafy_grass_normal.jpg';
+import tileN from '../assets/pavement_02_normal.jpg';
+import brickN from '../assets/brick_wall_02_normal.jpg';
+import crown from '../assets/crown.png';
+import blades from '../assets/blades.png';
+import bush from '../assets/bush.png';
+import sprig from '../assets/sprig.png';
+import flowers from '../assets/flowers.png';
+import brickNew from '../assets/red_brick_03.jpg';
+import brickNewN from '../assets/red_brick_03_normal.jpg';
+import bushData from '../assets/bush.bin';
+import sprigData from '../assets/sprig.bin';
+import bladesData from '../assets/blades.bin';
+import flowersData from '../assets/flowers.bin';
+import trunkData from '../assets/trunk.bin';
+export async function loadAssets(){
+  Object.assign(surfaces,{trunkData,bushData,sprigData,bladesData,flowersData});
+  const loader=new T.TextureLoader();
+  await Promise.all(Object.entries({asphalt,grass,tile,brick,plaster,bark,asphaltN,grassN,tileN,brickN,barkN,plasterN,crown,blades,bush,sprig,flowers,brickNew,brickNewN}).map(async ([k,url])=>{
+    const tex=await loader.loadAsync(url);tex.colorSpace=k.endsWith('N')?T.NoColorSpace:T.SRGBColorSpace;
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=8;
+    if(['blades','bush','sprig','flowers'].includes(k))tex.flipY=false;
+    surfaces[k]=tex;
+  }));
+  const {data,width,height,type}=new HDRLoader().parse(sky.buffer);
+  const env=new T.DataTexture(data,width,height,T.RGBAFormat,type);
+  env.colorSpace=T.LinearSRGBColorSpace;env.minFilter=env.magFilter=T.LinearFilter;
+  env.flipY=true;env.needsUpdate=true;env.wrapS=T.RepeatWrapping;
+  surfaces.sky=env;
+}

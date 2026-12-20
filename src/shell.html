@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12191a">
+<title>奶娃拆迁派对 · 燕京理工学院</title>
+<style>/*STYLE*/</style>
+</head>
+<body class="menu">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h3l5-5v16l-5-5H4z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9h3l5-5v16l-5-5H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14M17 5v14"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path stroke-width="3.6" d="M6.3 8C6 1 18 1 18 8c0 4-6 3-6 7m0 5v.1"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" stroke-width="3.7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path stroke-width="4" d="M15 5 8 12l7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path stroke-width="4" d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23S3 14 3 10a9 9 0 1 1 18 0c0 4-9 13-9 13m-3.5-13.4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 5v6h6M3.8 10A8.5 8.5 0 1 1 6 18"/></symbol>
+<symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 19V4M5 11l7-7 7 7M6 22h12" stroke-width="3"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 3v5m0 8v5"/><circle cx="12" cy="12" r="7.5"/></symbol>
+<symbol id="rocket" viewBox="0 0 68 26"><path fill="currentColor" stroke="none" d="M3 8h4v10H3l-2 2V6zm6 1h14v8H9zm16-1h25v9H25zm27 1h6l9 4-9 4h-6zM19 9l-5-6h-4v6zm0 8-5 6h-4v-6z"/></symbol>
+</defs></svg>
+<canvas id="game" aria-label="燕京理工学院校园沙盒"></canvas>
+<div id="splash"><div class="loading"><i></i><b>正在搭建燕理校园…</b></div></div>
+<header class="tools">
+  <button class="round" id="sound" title="音效" aria-label="音效"><svg><use href="#i-sound"/></svg></button>
+  <button class="round" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+  <button class="round" id="help" title="玩法说明" aria-label="玩法说明"><svg><use href="#i-help"/></svg></button>
+  <button class="round" id="pause" title="暂停" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+</header>
+<section id="home">
+  <div class="identity">
+    <div class="eyebrow"><i></i>燕京理工学院</div>
+    <h1>奶娃<br>拆迁派对</h1>
+  </div>
+  <div class="startSet">
+    <button id="start" class="primary"><svg><use href="#i-go"/></svg>开始游戏<span aria-hidden="true">»</span></button>
+    <div class="place">
+      <button aria-label="上一个入口" id="prev"><svg><use href="#i-left"/></svg></button>
+      <button id="spawn" aria-label="在地图选择出发地"><svg><use href="#i-pin"/></svg><span id="spawnText">正南门</span></button>
+      <button aria-label="下一个入口" id="next"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <button id="copyQQ" type="button" title="复制作者 QQ 号">
+      <span id="qqLabel" role="status">作者 QQ</span>
+      <b id="qqNumber">3280902005</b>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+    </button>
+  </div>
+</section>
+<section id="hud">
+  <div class="counts">
+    <div class="score"><small>得分</small><b id="score">000000</b></div>
+    <div id="combo" hidden></div>
+  </div>
+  <button id="radar" aria-label="校园地图"><canvas id="mini" width="300" height="300"></canvas><span><svg><use href="#i-pin"/></svg><b id="location">正南门</b><kbd>M</kbd></span></button>
+  <div id="cross"><i></i></div>
+  <div id="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 加速</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>C</kbd> 视角</span><span><kbd>Q</kbd> 收放武器</span><span><kbd>R</kbd> 复原</span><span><kbd>Esc</kbd> 暂停</span></div>
+  <div id="weapon"><svg><use href="#rocket"/></svg><div><b id="equipment">火箭筒</b><strong>∞</strong><i><em id="heat"></em></i></div></div>
+  <div id="touch">
+    <div class="modes"><button id="switchView">第一人称</button><button id="switchGear">收起</button></div>
+    <div id="stick"><div></div></div>
+    <button aria-label="跳跃" id="jump"><svg><use href="#i-jump"/></svg></button>
+    <button aria-label="发射" id="shoot"><svg><use href="#i-fire"/></svg></button>
+  </div>
+</section>
+<div id="slow" hidden>慢动作 ×0.35</div><div id="popups"></div><div id="notice" role="status" hidden></div>
+<div id="shade" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <button class="round close" title="关闭" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+    <h2 id="heading">暂停游戏</h2>
+    <section id="paused">
+      <div class="report"><span>已破坏 <b id="broken">0</b> 块</span><span>最高连击 <b id="streak">0</b></span></div>
+      <button id="resume" class="primary"><svg><use href="#i-go"/></svg>继续游戏</button>
+      <div class="pair"><button id="openMap"><svg><use href="#i-map"/></svg>校园地图</button><button id="reset"><svg><use href="#i-restore"/></svg>复原校园</button></div>
+      <button id="openHelp" class="minor">操作与设置</button><button id="exit" class="minor">返回首页</button>
+    </section>
+    <section id="guide" hidden>
+      <div class="rows desktop">
+        <div>移动与加速 <span><kbd>W A S D</kbd> <kbd>Shift</kbd></span></div>
+        <div>瞄准与拉近 <span>移动鼠标 / 按住右键</span></div>
+        <div>连续发射 <span>按住左键 / <kbd>J</kbd></span></div>
+        <div>第一 / 第三人称 <span><kbd>C</kbd></span></div>
+        <div>空手 / 火箭筒 <span><kbd>Q</kbd></span></div>
+        <div>转动视角 <span>鼠标 / <kbd>方向键</kbd></span></div>
+        <div>二段跳 <span>连按两次 <kbd>空格</kbd></span></div>
+        <div>大跳 <span><kbd>Shift</kbd> + <kbd>空格</kbd></span></div>
+        <div>隐藏界面 / 设置 <span><kbd>F</kbd> <kbd>H</kbd></span></div>
+        <div>慢动作 / 切换时段 <span><kbd>V</kbd> <kbd>T</kbd></span></div>
+        <div>地图 / 复原 / 暂停 <span><kbd>M</kbd> <kbd>R</kbd> <kbd>Esc</kbd></span></div>
+      </div>
+      <div class="rows mobile">
+        <div>移动与加速 <span>拖动左侧摇杆</span></div>
+        <div>切换视角 / 收放武器 <span>点左上方按钮</span></div>
+        <div>转动视角 <span>在右侧空白处滑动</span></div>
+        <div>发射 / 二段跳 <span>按住开火 / 连点跳跃</span></div>
+        <div>地图 / 复原 <span>点小地图 / 暂停菜单</span></div>
+      </div>
+      <label>视角灵敏度 <input id="sensitivity" type="range" min="0.4" max="2.4" step="0.1" value="1"></label>
+      <label>光照时段 <select id="day"><option value="0">晴天</option><option value="1">落日</option><option value="2">蓝调夜色</option></select></label>
+      <label>渲染精度 <select id="quality"><option value="0">自动</option><option value="1">高画质</option><option value="2">流畅</option></select></label>
+      <label>慢动作 ×0.35 <input id="bulletTime" type="checkbox"></label>
+      <label>爆炸震动 <input id="shake" type="checkbox" checked></label>
+      <p>无限火箭，自由探索。试试加速时起跳，跃上楼顶。</p>
+    </section>
+    <section id="atlas" hidden>
+      <div class="mapArea"><canvas id="map" width="1867" height="1188"></canvas><div class="legend"><span>燕京理工学院</span><small>点选传送 · ＊名称或编号待核</small></div></div>
+      <div class="index"><nav id="tabs"></nav><div id="destinations"></div></div>
+    </section>
+  </section>
+</div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
