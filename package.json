@@ -1,0 +1,20 @@
+{
+  "name": "naiwa-demolition-party",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node build.mjs",
+    "build:hd": "node assets.mjs && node vegetation.mjs && node build.mjs --hd",
+    "test": "node tests/geometry.mjs && node tests/smoke.mjs && node tests/model-detail.mjs",
+    "start": "npm run build && node preview.mjs"
+  },
+  "dependencies": {"three": "0.180.0"},
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0"
+  }
+}
